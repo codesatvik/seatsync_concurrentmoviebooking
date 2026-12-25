@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-cinema-bg: #11100e;
+  --color-cinema-surface: #191714;
+  --color-cinema-elevated: #221f1b;
+  --color-cinema-border: #2e2923;
+  --color-cinema-border-strong: #403930;
+
+  --color-ivory: #f4eee1;
+  --color-ivory-muted: #aba193;
+  --color-ivory-faint: #736b5f;
+
+  --color-velvet: #c43127;
+  --color-velvet-hover: #d83d32;
+  --color-velvet-deep: #7f1d17;
+
+  --color-brass: #d4a04a;
+  --color-brass-bright: #e6b865;
+  --color-brass-dim: #8a682e;
+
+  --color-sage: #4d9a6d;
+  --color-sage-bright: #67b687;
+
+  --color-paper: #f6efe0;
+  --color-paper-edge: #e7dcc6;
+  --color-ink: #1b1713;
+  --color-ink-muted: #5f5549;
+}
+
+@layer base {
+  body {
+    background-color: #11100e;
+    color: #f4eee1;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 160, 74, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 10%, rgba(196, 49, 39, 0.05), transparent 55%);
+  }
+}
+
+/* Subtle cinema film grain overlay */
+.cinema-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Diagonal hatch for seats held by another patron */
+.seat-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 238, 225, 0.04),
+    rgba(244, 238, 225, 0.04) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* Subtle paper fiber texture for physical tickets */
+.ticket-paper {
+  background-color: #f6efe0;
+  background-image:
+    radial-gradient(rgba(27, 23, 19, 0.035) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(231, 220, 198, 0.35) 100%);
+  background-size: 16px 16px, 100% 100%;
+}
+
+/* Film sprocket perforation strip */
+.sprocket-strip {
+  background-image: radial-gradient(circle at center, #11100e 4px, transparent 4.5px);
+  background-size: 18px 18px;
+}
+
+/* Print only the physical cinema ticket when printing from TicketModal */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #printable-ticket,
+  #printable-ticket * {
+    visibility: visible !important;
+  }
+  #printable-ticket {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    box-shadow: none !important;
+  }
+}
